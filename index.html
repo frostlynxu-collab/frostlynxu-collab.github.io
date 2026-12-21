@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>frostlynxu ($FROSTLY) — Официальная страница токена в сети TON</title>
+  <style>
+    :root {
+      --bg: #0a0d12;
+      --card: #121721;
+      --box: #0e121a;
+      --border: #1e2636;
+      --blue: #0098ea;
+      --green: #10b981;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 30px 16px 50px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      animation: fadeIn 0.45s ease both;
+    }
+
+    .top { text-align: center; padding: 32px 20px; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      margin: 0 auto 16px; background: var(--box); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      animation: float 3.5s ease-in-out infinite;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .avatar span { font-size: 48px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue);
+      background: rgba(0, 152, 234, 0.12); padding: 4px 12px; border-radius: 6px; margin-bottom: 10px;
+    }
+    h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+    .lead { color: var(--muted); font-size: 15px; max-width: 580px; margin: 0 auto 22px; }
+
+    .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: 0.2s; border: 1px solid var(--border);
+      background: var(--box); color: var(--text); display: inline-block;
+    }
+    .btn:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .ca-wrap {
+      background: var(--box); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; text-align: left;
+    }
+    .ca-text { font-family: monospace; font-size: 13px; word-break: break-all; }
+    .copy-btn {
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      cursor: pointer; white-space: nowrap; transition: all 0.25s ease;
+    }
+    .copy-btn:hover { border-color: var(--blue); }
+    .copy-btn.copied {
+      background: var(--green); border-color: var(--green); color: #fff;
+      animation: pop 0.3s ease;
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .stat b { font-size: 17px; }
+
+    h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+    .row {
+      display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
+      border-bottom: 1px solid var(--border); font-size: 14px;
+    }
+    .row:last-child { border-bottom: none; }
+    .row span:first-child { color: var(--muted); }
+    .row span:last-child { font-weight: 600; text-align: right; }
+    .green { color: var(--green); }
+    a.link { color: var(--blue); text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .box { background: var(--box); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .step-num {
+      display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue);
+      background: rgba(0, 152, 234, 0.12); padding: 2px 8px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .box h3 { font-size: 15px; margin-bottom: 6px; }
+    .box p, .box li { font-size: 13px; color: var(--muted); }
+    .box ul { padding-left: 16px; }
+    .box li { margin-bottom: 4px; }
+
+    details {
+      background: var(--box); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 16px; margin-bottom: 8px;
+    }
+    details:last-child { margin-bottom: 0; }
+    summary { font-weight: 600; font-size: 14px; cursor: pointer; }
+    details p { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+    .flinks { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    .flinks a { color: var(--muted); text-decoration: none; font-size: 13px; }
+    .flinks a:hover { color: var(--text); }
+
+    @media (max-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card top">
+    <div class="avatar">
+      <img id="c-img" alt="frostly">
+      <span id="c-ico">🐈‍⬛</span>
+    </div>
+    <div class="badge">THE OPEN NETWORK (TON)</div>
+    <h1>frostlynxu <span style="color:var(--blue)">($FROSTLY)</span></h1>
+    <p class="lead">Открытый мем-токен сообщества в сети TON. Создан с нуля без закрытых продаж и командных блокировок: права администратора контракта навсегда отозваны, торговый пул открыт для каждого.</p>
+
+    <div class="btns">
+      <a href="https://dedust.io" target="_blank" class="btn btn-blue">Купить на DeDust</a>
+      <a href="https://t.me" target="_blank" class="btn">Telegram-канал</a>
+      <a href="https://x1000.finance" target="_blank" class="btn">График x1000</a>
+    </div>
+
+    <div class="ca-wrap">
+      <div>
+        <small style="display:block;font-size:11px;color:var(--muted);">АДРЕС КОНТРАКТА (JETTON MASTER)</small>
+        <span class="ca-code" id="ca">EQCsxqkemQBj3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-</span>
+      </div>
+      <button class="copy-btn" id="copyBtn" onclick="copyCA()">Копировать</button>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="stat"><small>Общая эмиссия</small><b>700 000 000</b></div>
+    <div class="stat"><small>Права владельца</small><b class="green">Отозваны</b></div>
+    <div class="stat"><small>Дата запуска</small><b>19.12.2026</b></div>
+    <div class="stat"><small>Налог на сделки</small><b>0% / 0%</b></div>
+  </div>
+
+  <div class="card">
+    <h2>О проекте и данные смарт-контракта</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">
+      <b>frostlynxu ($FROSTLY)</b> — экспериментальный народный проект, запущенный в блокчейне TON. Главный принцип монеты — полная открытость: вся история транзакций, держатели и состояние пула доступны для проверки в реальном времени через официальные обозреватели сети.
+    </p>
+    <div class="row"><span>Полное наименование</span><span>frostlynxu</span></div>
+    <div class="row"><span>Биржевой тикер</span><span>$FROSTLY</span></div>
+    <div class="row"><span>Стандарт токена</span><span>TON Jetton (TEP-74)</span></div>
+    <div class="row"><span>Точность (Decimals)</span><span>9 знаков после запятой</span></div>
+    <div class="row"><span>Администратор контракта</span><span class="green">Empty Address (Допечатка невозможна)</span></div>
+    <div class="row"><span>Основной пул ликвидности</span><span>DeDust V2 (Пара FROSTLY / TON)</span></div>
+    <div class="row"><span>Обмен за любую монету TON</span><span><a class="link" href="https://swap.coffee" target="_blank">Агрегатор Swap.coffee ↗</a></span></div>
+    <div class="row"><span>Проверка контракта и холдеров</span><span><a class="link" href="https://tonviewer.com" target="_blank">Открыть в Tonviewer ↗</a></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Как купить $FROSTLY за 3 шага</h2>
+    <div class="grid-3">
+      <div class="box">
+        <span class="step-num">Шаг 1</span>
+        <h3>Установите кошелёк</h3>
+        <p>Скачайте Tonkeeper, MyTonWallet или откройте встроенный кошелёк TON Space в Telegram и пополните баланс монетами TON.</p>
+      </div>
+      <div class="box">
+        <span class="step-num">Шаг 2</span>
+        <h3>Подключитесь к бирже</h3>
+        <p>Откройте биржу DeDust или агрегатор Swap.coffee по кнопке выше и привяжите свой кошелёк через Connect Wallet.</p>
+      </div>
+      <div class="box">
+        <span class="step-num">Шаг 3</span>
+        <h3>Обменяйте TON на монету</h3>
+        <p>Убедитесь, что выбран контракт $FROSTLY, введите желаемую сумму в TON и подтвердите перевод в приложении кошелька.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>План развития проекта</h2>
+    <div class="grid-3">
+      <div class="box">
+        <span class="step-num" style="color:var(--green);background:rgba(16,185,129,0.12);">Выполнено</span>
+        <h3>Запуск и защита</h3>
+        <ul>
