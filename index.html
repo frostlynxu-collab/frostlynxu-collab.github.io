@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>frostlynxu ($FROSTLY) — Официальная страница токена в сети TON</title>
+  <title>frostlynxu ($FROSTLY) — Официальная страница токена и игровой студии в сети TON</title>
   <style>
     :root {
       --bg: #0a0d12;
@@ -64,6 +64,27 @@
     h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
     .lead { color: var(--muted); font-size: 15px; max-width: 580px; margin: 0 auto 22px; }
 
+    .game-banner {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 18px;
+      padding: 14px 22px;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .game-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
+    }
+
     .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
     .btn {
       padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
@@ -78,7 +99,7 @@
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
       gap: 12px; text-align: left;
     }
-    .ca-text { font-family: monospace; font-size: 13px; word-break: break-all; }
+    .ca-code { font-family: monospace; font-size: 13px; word-break: break-all; }
     .copy-btn {
       padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
       background: var(--card); color: var(--text); border: 1px solid var(--border);
@@ -148,12 +169,14 @@
     </div>
     <div class="badge">THE OPEN NETWORK (TON)</div>
     <h1>frostlynxu <span style="color:var(--blue)">($FROSTLY)</span></h1>
-    <p class="lead">Открытый мем-токен сообщества в сети TON. Создан с нуля без закрытых продаж и командных блокировок: права администратора контракта навсегда отозваны, торговый пул открыт для каждого.</p>
+    <p class="lead">Открытый мем-токен и игровая студия сообщества в сети TON. Создан с нуля без закрытых продаж и командных блокировок: права администратора контракта навсегда отозваны.</p>
+
+    <a href="game.html" class="game-banner">🎮 Играть в Frostly Runner (Мини-игра)</a>
 
     <div class="btns">
       <a href="https://dedust.io" target="_blank" class="btn btn-blue">Купить на DeDust</a>
       <a href="https://t.me" target="_blank" class="btn">Telegram-канал</a>
-      <a href="https://x1000.finance" target="_blank" class="btn">График x1000</a>
+      <a href="https://geckoterminal.com" target="_blank" class="btn">График GeckoTerminal</a>
     </div>
 
     <div class="ca-wrap">
@@ -175,7 +198,7 @@
   <div class="card">
     <h2>О проекте и данные смарт-контракта</h2>
     <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">
-      <b>frostlynxu ($FROSTLY)</b> — экспериментальный народный проект, запущенный в блокчейне TON. Главный принцип монеты — полная открытость: вся история транзакций, держатели и состояние пула доступны для проверки в реальном времени через официальные обозреватели сети.
+      <b>frostlynxu ($FROSTLY)</b> — экспериментальный народный проект и инди-студия в блокчейне TON. Главный принцип монеты — полная открытость: вся история транзакций, держатели и состояние пула доступны для проверки в реальном времени через официальные обозреватели сети.
     </p>
     <div class="row"><span>Полное наименование</span><span>frostlynxu</span></div>
     <div class="row"><span>Биржевой тикер</span><span>$FROSTLY</span></div>
@@ -183,7 +206,7 @@
     <div class="row"><span>Точность (Decimals)</span><span>9 знаков после запятой</span></div>
     <div class="row"><span>Администратор контракта</span><span class="green">Empty Address (Допечатка невозможна)</span></div>
     <div class="row"><span>Основной пул ликвидности</span><span>DeDust V2 (Пара FROSTLY / TON)</span></div>
-    <div class="row"><span>Обмен за любую монету TON</span><span><a class="link" href="https://swap.coffee" target="_blank">Агрегатор Swap.coffee ↗</a></span></div>
+    <div class="row"><span>Обмен через агрегатор</span><span><a class="link" href="https://swap.coffee" target="_blank">Агрегатор Swap.coffee ↗</a></span></div>
     <div class="row"><span>Проверка контракта и холдеров</span><span><a class="link" href="https://tonviewer.com" target="_blank">Открыть в Tonviewer ↗</a></span></div>
   </div>
 
@@ -198,20 +221,3 @@
       <div class="box">
         <span class="step-num">Шаг 2</span>
         <h3>Подключитесь к бирже</h3>
-        <p>Откройте биржу DeDust или агрегатор Swap.coffee по кнопке выше и привяжите свой кошелёк через Connect Wallet.</p>
-      </div>
-      <div class="box">
-        <span class="step-num">Шаг 3</span>
-        <h3>Обменяйте TON на монету</h3>
-        <p>Убедитесь, что выбран контракт $FROSTLY, введите желаемую сумму в TON и подтвердите перевод в приложении кошелька.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>План развития проекта</h2>
-    <div class="grid-3">
-      <div class="box">
-        <span class="step-num" style="color:var(--green);background:rgba(16,185,129,0.12);">Выполнено</span>
-        <h3>Запуск и защита</h3>
-        <ul>
