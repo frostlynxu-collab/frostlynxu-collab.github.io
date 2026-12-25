@@ -1,223 +1,453 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>frostlynxu ($FROSTLY) — Официальная страница токена и игровой студии в сети TON</title>
-  <style>
-    :root {
-      --bg: #0a0d12;
-      --card: #121721;
-      --box: #0e121a;
-      --border: #1e2636;
-      --blue: #0098ea;
-      --green: #10b981;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>frostlynxu ($FROSTLY) — мем-токен и мини-игра сообщества в сети TON</title>
+<meta name="description" content="frostlynxu ($FROSTLY) — мем-токен и мини-игра сообщества в сети TON. Jetton TEP-74: эмиссия 700 000 000, налог 0%, права владельца отозваны. Пул DeDust FROSTLY / TON, контракт и ссылки для проверки.">
+<meta name="keywords" content="frostlynxu, FROSTLY, TON, Jetton, TEP-74, DeDust, мем-токен, криптовалюта, чёрный кот, Frostly Runner">
+<meta name="author" content="frostlynxu-collab">
+<meta name="theme-color" content="#070b11">
+<link rel="canonical" href="https://frostlynxu-collab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="frostlynxu ($FROSTLY)">
+<meta property="og:title" content="frostlynxu ($FROSTLY) — мем-токен и мини-игра в сети TON">
+<meta property="og:description" content="Jetton TEP-74: 700 000 000 монет, налог 0%, права владельца отозваны. Пул DeDust FROSTLY / TON. Контракт, ссылки и игра Frostly Runner.">
+<meta property="og:url" content="https://frostlynxu-collab.github.io/">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="frostlynxu ($FROSTLY) — мем-токен в сети TON">
+<meta name="twitter:description" content="Jetton TEP-74: 700 000 000 монет, налог 0%, владелец отозван. Пул DeDust FROSTLY / TON.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b11'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%2338bdf8'%3EF%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://frostlynxu-collab.github.io/#website",
+      "name": "frostlynxu ($FROSTLY)",
+      "url": "https://frostlynxu-collab.github.io/",
+      "inLanguage": "ru",
+      "description": "Официальная страница мем-токена frostlynxu ($FROSTLY) в сети TON: контракт, токеномика, пул DeDust и мини-игра Frostly Runner."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://frostlynxu-collab.github.io/#project",
+      "name": "frostlynxu",
+      "alternateName": ["$FROSTLY", "Frostly"],
+      "url": "https://frostlynxu-collab.github.io/",
+      "sameAs": [
+        "https://t.me/frost_kripta",
+        "https://github.com/frostlynxu-collab"
+      ]
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 30px 16px 50px;
-    }
-    .wrap { max-width: 840px; margin: 0 auto; }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #070b11;
+    --card: #0f1520;
+    --box: #0b111a;
+    --line: #1c2838;
+    --blue: #38bdf8;
+    --blue2: #0098ea;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #f87171;
+    --text: #e8eef7;
+    --muted: #8fa0b5;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1100px 560px at 50% -8%, #0e2233 0%, rgba(7, 11, 17, 0) 62%), var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--blue2); color: #fff; padding: 8px 12px; border-radius: 0 0 8px 0; z-index: 100; }
+  .skip:focus { left: 0; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    @keyframes pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-      100% { transform: scale(1); }
-    }
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(7, 11, 17, 0.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-in { display: flex; align-items: center; gap: 14px; height: 58px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; text-decoration: none; color: var(--text); letter-spacing: 0.2px; font-size: 15px; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand b { color: var(--blue); }
+  .nav-links { display: flex; gap: 18px; margin-left: auto; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 780px) { .nav-links { display: none; } }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 16px;
-      animation: fadeIn 0.45s ease both;
-    }
+  main { padding-bottom: 10px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0) 40%), var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-top: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    .top { text-align: center; padding: 32px 20px; }
-    .avatar {
-      width: 112px; height: 112px; border-radius: 50%;
-      margin: 0 auto 16px; background: var(--box); border: 2px solid var(--border);
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      animation: float 3.5s ease-in-out infinite;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .avatar span { font-size: 48px; }
-    .badge {
-      display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue);
-      background: rgba(0, 152, 234, 0.12); padding: 4px 12px; border-radius: 6px; margin-bottom: 10px;
-    }
-    h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
-    .lead { color: var(--muted); font-size: 15px; max-width: 580px; margin: 0 auto 22px; }
+  .hero { text-align: center; padding: 38px 22px 30px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -40% 20% auto 20%; height: 320px; background: radial-gradient(closest-side, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0)); pointer-events: none; }
+  .avatar { position: relative; width: 132px; height: 132px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 32%, #10263a, #070b11); border: 2px solid #1e3a52; box-shadow: 0 0 60px rgba(56, 189, 248, 0.25); animation: float 4s ease-in-out infinite; }
+  .avatar svg { width: 108px; height: 108px; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--blue); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 850; letter-spacing: -0.5px; margin: 0 0 10px; line-height: 1.1; }
+  h1 span { color: var(--blue); }
+  .lead { color: var(--muted); font-size: 15.5px; max-width: 640px; margin: 0 auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 4px; }
+  .chip { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--box); font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
+  .chip.green { color: var(--green); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
 
-    .game-banner {
-      display: block;
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto 18px;
-      padding: 14px 22px;
-      background: linear-gradient(90deg, #0284c7, #10b981);
-      color: #ffffff;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 16px;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .game-banner:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
-    }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-size: 14.5px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--box); border: 1px solid var(--line); transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; }
+  .btn:hover { transform: translateY(-2px); border-color: #2f4a66; }
+  .btn-game { background: linear-gradient(135deg, #0284c7, #10b981); border-color: transparent; color: #fff; box-shadow: 0 8px 26px rgba(16, 185, 129, 0.28); }
+  .btn-primary { background: linear-gradient(135deg, #0098ea, #0284c7); border-color: transparent; color: #fff; box-shadow: 0 8px 26px rgba(0, 152, 234, 0.32); }
+  .note { color: var(--muted); font-size: 13px; max-width: 660px; margin: 16px auto 0; }
 
-    .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
-    .btn {
-      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      text-decoration: none; cursor: pointer; transition: 0.2s; border: 1px solid var(--border);
-      background: var(--box); color: var(--text); display: inline-block;
-    }
-    .btn:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .contract { background: var(--box); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; margin-top: 22px; flex-wrap: wrap; }
+  .contract small { display: block; font-size: 10.5px; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; word-break: break-all; color: #dbeafe; }
+  .copy-btn { padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 700; background: var(--card); color: var(--text); border: 1px solid var(--line); cursor: pointer; white-space: nowrap; transition: background 0.25s, border-color 0.25s, color 0.25s; }
+  .copy-btn:hover { border-color: var(--blue); }
+  .copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
 
-    .ca-wrap {
-      background: var(--box); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; text-align: left;
-    }
-    .ca-code { font-family: monospace; font-size: 13px; word-break: break-all; }
-    .copy-btn {
-      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      cursor: pointer; white-space: nowrap; transition: all 0.25s ease;
-    }
-    .copy-btn:hover { border-color: var(--blue); }
-    .copy-btn.copied {
-      background: var(--green); border-color: var(--green); color: #fff;
-      animation: pop 0.3s ease;
-    }
+  .grid { display: grid; gap: 12px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .g4 { grid-template-columns: repeat(2, 1fr); } .g3, .g2 { grid-template-columns: 1fr; } }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-    .stat b { font-size: 17px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+  .stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .stat b { font-size: 17px; font-weight: 800; }
 
-    h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-    .row {
-      display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
-      border-bottom: 1px solid var(--border); font-size: 14px;
-    }
-    .row:last-child { border-bottom: none; }
-    .row span:first-child { color: var(--muted); }
-    .row span:last-child { font-weight: 600; text-align: right; }
-    .green { color: var(--green); }
-    a.link { color: var(--blue); text-decoration: none; }
-    a.link:hover { text-decoration: underline; }
+  .kicker { color: var(--blue); font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+  h2 { font-size: 19px; font-weight: 800; margin: 0 0 12px; }
+  .sec-intro { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+  .green { color: var(--green); }
+  .blue { color: var(--blue); }
+  .amber { color: var(--amber); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .box { background: var(--box); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .step-num {
-      display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue);
-      background: rgba(0, 152, 234, 0.12); padding: 2px 8px; border-radius: 6px; margin-bottom: 8px;
-    }
-    .box h3 { font-size: 15px; margin-bottom: 6px; }
-    .box p, .box li { font-size: 13px; color: var(--muted); }
-    .box ul { padding-left: 16px; }
-    .box li { margin-bottom: 4px; }
+  .rows .row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .rows .row:last-child { border-bottom: none; }
+  .row .k { color: var(--muted); }
+  .row .v { font-weight: 650; text-align: right; word-break: break-word; }
+  @media (max-width: 560px) { .rows .row { flex-direction: column; gap: 2px; } .row .v { text-align: left; } }
 
-    details {
-      background: var(--box); border: 1px solid var(--border); border-radius: 10px;
-      padding: 13px 16px; margin-bottom: 8px;
-    }
-    details:last-child { margin-bottom: 0; }
-    summary { font-weight: 600; font-size: 14px; cursor: pointer; }
-    details p { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .feature { background: var(--box); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .feature h3 { margin: 10px 0 6px; font-size: 15.5px; }
+  .feature p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(56, 189, 248, 0.12); color: var(--blue); font-size: 17px; flex: none; }
 
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
-    .flinks { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-    .flinks a { color: var(--muted); text-decoration: none; font-size: 13px; }
-    .flinks a:hover { color: var(--text); }
+  .cards { display: grid; gap: 10px; }
+  .link-card { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--box); text-decoration: none; color: var(--text); transition: transform 0.18s, border-color 0.18s; }
+  .link-card:hover { transform: translateY(-1px); border-color: #2f4a66; }
+  .link-card b { display: block; font-size: 14.5px; }
+  .link-card span { display: block; font-size: 12.5px; color: var(--muted); }
+  .link-card .arrow { margin-left: auto; color: var(--blue); font-size: 18px; flex: none; }
 
-    @media (max-width: 720px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
-      h1 { font-size: 26px; }
-    }
-  </style>
+  .step-num { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--blue); background: rgba(56, 189, 248, 0.12); padding: 3px 9px; border-radius: 7px; }
+  .box { background: var(--box); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .box h3 { font-size: 15px; margin: 8px 0 6px; }
+  .box p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+  details { background: var(--box); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; margin-bottom: 8px; }
+  details:last-child { margin-bottom: 0; }
+  summary { cursor: pointer; font-weight: 650; font-size: 14.5px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-weight: 800; font-size: 17px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 9px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  .warn-box { background: rgba(245, 158, 11, 0.07); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 14px; padding: 14px 16px; margin-top: 4px; }
+  ul.clean { list-style: none; padding: 0; margin: 0; }
+  ul.clean li { position: relative; padding-left: 26px; margin: 9px 0; font-size: 14px; color: #cbd5e1; }
+  ul.clean li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 800; }
+  ul.clean.warn li::before { content: "!"; color: var(--amber); }
+
+  .disclaimer p { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .disclaimer p:last-child { margin-bottom: 0; }
+  .disclaimer strong { color: #b8c6d8; }
+
+  footer { text-align: center; padding: 28px 16px 46px; color: var(--muted); font-size: 12.5px; }
+  .flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 10px; }
+  .flinks a { color: #a9b8ca; text-decoration: none; font-weight: 600; }
+  .flinks a:hover { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
+<a class="skip" href="#about">К содержанию</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="frostlynxu — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0d1420" stroke="#1e3a52" stroke-width="2"/><path d="M16 28 L14 10 L27 19 Z" fill="#1b2433"/><path d="M48 28 L50 10 L37 19 Z" fill="#1b2433"/><ellipse cx="32" cy="36" rx="19" ry="17" fill="#1b2433"/><ellipse cx="25" cy="34" rx="3" ry="4" fill="#38bdf8"/><ellipse cx="39" cy="34" rx="3" ry="4" fill="#38bdf8"/><path d="M24 46 q8 5 16 0 l-1 5 q-7 4 -14 0 Z" fill="#0098ea"/></svg>
+      <span>frostlynxu <b>$FROSTLY</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы страницы">
+      <a href="#about">О токене</a>
+      <a href="#tokenomics">Токеномика</a>
+      <a href="#where">Проверить</a>
+      <a href="#buy">Как купить</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
 <div class="wrap">
 
-  <div class="card top">
-    <div class="avatar">
-      <img id="c-img" alt="frostly">
-      <span id="c-ico">🐈‍⬛</span>
+  <section class="card hero">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1c2636"/><stop offset="1" stop-color="#070b11"/>
+          </linearGradient>
+        </defs>
+        <path d="M28 50 L23 17 L51 34 Z" fill="url(#fur)"/>
+        <path d="M92 50 L97 17 L69 34 Z" fill="url(#fur)"/>
+        <path d="M31 43 L29 26 L44 35 Z" fill="#38bdf8" opacity="0.35"/>
+        <path d="M89 43 L91 26 L76 35 Z" fill="#38bdf8" opacity="0.35"/>
+        <ellipse cx="60" cy="67" rx="36" ry="32" fill="url(#fur)"/>
+        <ellipse cx="47" cy="63" rx="6" ry="7.5" fill="#38bdf8"/>
+        <ellipse cx="73" cy="63" rx="6" ry="7.5" fill="#38bdf8"/>
+        <ellipse cx="47" cy="63" rx="2.2" ry="6" fill="#06121d"/>
+        <ellipse cx="73" cy="63" rx="2.2" ry="6" fill="#06121d"/>
+        <circle cx="45" cy="60" r="1.6" fill="#ffffff"/>
+        <circle cx="71" cy="60" r="1.6" fill="#ffffff"/>
+        <path d="M57 73 L63 73 L60 77 Z" fill="#94a3b8"/>
+        <path d="M60 77 q-5 5 -9 1 M60 77 q5 5 9 1" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M30 71 L13 67 M30 76 L13 79 M90 71 L107 67 M90 76 L107 79" stroke="#475569" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M29 89 q31 14 62 0 l-2 10 q-29 12 -58 0 Z" fill="#0098ea"/>
+        <path d="M78 97 l10 16 l-9 2 l-6 -14 Z" fill="#0077c2"/>
+        <g fill="#38bdf8" opacity="0.8"><circle cx="20" cy="30" r="1.6"/><circle cx="102" cy="40" r="1.4"/><circle cx="98" cy="15" r="1.2"/><circle cx="15" cy="57" r="1.2"/><circle cx="106" cy="88" r="1.3"/></g>
+      </svg>
     </div>
-    <div class="badge">THE OPEN NETWORK (TON)</div>
-    <h1>frostlynxu <span style="color:var(--blue)">($FROSTLY)</span></h1>
-    <p class="lead">Открытый мем-токен и игровая студия сообщества в сети TON. Создан с нуля без закрытых продаж и командных блокировок: права администратора контракта навсегда отозваны.</p>
-
-    <a href="game.html" class="game-banner">🎮 Играть в Frostly Runner (Мини-игра)</a>
-
-    <div class="btns">
-      <a href="https://dedust.io" target="_blank" rel="noopener noreferrer" class="btn btn-blue">Купить на DeDust</a>
-      <a href="https://t.me/frost_kripta" target="_blank" rel="noopener noreferrer" class="btn">Telegram-канал</a>
-      <a href="https://www.geckoterminal.com/ton/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM" target="_blank" rel="noopener noreferrer" class="btn">График GeckoTerminal</a>
+    <div class="badge">THE OPEN NETWORK · TON</div>
+    <h1>frostlynxu <span>$FROSTLY</span></h1>
+    <p class="lead">Мем-токен и мини-игра сообщества в сети TON. Чёрный кот, открытый код и нулевой налог: права администратора контракта отозваны навсегда, эмиссия зафиксирована.</p>
+    <div class="chips" aria-label="Ключевые параметры">
+      <span class="chip">Jetton TEP-74</span>
+      <span class="chip">700 000 000 монет</span>
+      <span class="chip green">Налог 0% / 0%</span>
+      <span class="chip green">Владелец отозван</span>
+      <span class="chip">Старт 19.12.2026</span>
     </div>
-
-    <div class="ca-wrap">
+    <div class="cta">
+      <a href="game.html" class="btn btn-game">🎮 Играть в Frostly Runner</a>
+      <a href="https://dedust.io/swap/TON/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-" target="_blank" rel="noopener" class="btn btn-primary">Купить на DeDust ↗</a>
+      <a href="https://t.me/frost_kripta" target="_blank" rel="noopener" class="btn">Telegram-канал ↗</a>
+    </div>
+    <p class="note">На DEX DeDust идут технические работы по пулам CPMM v2, поэтому пул FROSTLY / TON может временно не отображаться в интерфейсе и обмен может не проходить. Ссылка на покупку ведёт прямо в пару FROSTLY / TON. Обмен — только напрямую за TON.</p>
+    <div class="contract">
       <div>
-        <small style="display:block;font-size:11px;color:var(--muted);">АДРЕС КОНТРАКТА (JETTON MASTER)</small>
-        <span class="ca-code" id="ca">EQCsxqkemQBj3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-</span>
+        <small>АДРЕС КОНТРАКТА (JETTON MASTER)</small>
+        <span class="mono" id="ca">EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-</span>
       </div>
-      <button class="copy-btn" id="copyBtn" onclick="(async function(button){const c=document.getElementById('ca').textContent.trim();try{if(navigator.clipboard){await navigator.clipboard.writeText(c)}else{throw new Error('Clipboard API unavailable')}}catch(e){const t=document.createElement('textarea');t.value=c;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){alert('Не удалось скопировать. Скопируйте адрес вручную.');return}}button.textContent='Скопировано';button.classList.add('copied');setTimeout(()=>{button.textContent='Копировать';button.classList.remove('copied')},1800)})(this)">Копировать</button>
+      <button class="copy-btn" id="copyBtn" type="button">Копировать</button>
     </div>
-  </div>
+  </section>
 
-  <div class="grid-4">
+  <div class="grid g4" style="margin-top:18px;">
     <div class="stat"><small>Общая эмиссия</small><b>700 000 000</b></div>
     <div class="stat"><small>Права владельца</small><b class="green">Отозваны</b></div>
     <div class="stat"><small>Дата запуска</small><b>19.12.2026</b></div>
     <div class="stat"><small>Налог на сделки</small><b>0% / 0%</b></div>
   </div>
 
-  <div class="card">
-    <h2>О проекте и данные смарт-контракта</h2>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">
-      <b>frostlynxu ($FROSTLY)</b> — экспериментальный народный проект и инди-студия в блокчейне TON. Главный принцип монеты — полная открытость: вся история транзакций, держатели и состояние пула доступны для проверки в реальном времени через официальные обозреватели сети.
-    </p>
-    <div class="row"><span>Полное наименование</span><span>frostlynxu</span></div>
-    <div class="row"><span>Биржевой тикер</span><span>$FROSTLY</span></div>
-    <div class="row"><span>Стандарт токена</span><span>TON Jetton (TEP-74)</span></div>
-    <div class="row"><span>Точность (Decimals)</span><span>9 знаков после запятой</span></div>
-    <div class="row"><span>Администратор контракта</span><span class="green">Empty Address (Допечатка невозможна)</span></div>
-    <div class="row"><span>Основной пул ликвидности</span><span>DeDust V2 (Пара FROSTLY / TON)</span></div>
-    <div class="row"><span>Обмен через агрегатор</span><span><a class="link" href="https://swap.coffee" target="_blank" rel="noopener noreferrer">Агрегатор Swap.coffee ↗</a></span></div>
-    <div class="row"><span>Проверка контракта и холдеров</span><span><a class="link" href="https://tonviewer.com/EQCsxqkemQBj3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-" target="_blank" rel="noopener noreferrer">Открыть в Tonviewer ↗</a></span></div>
-  </div>
+  <section class="card" id="about">
+    <div class="kicker">О проекте</div>
+    <h2>Что такое frostlynxu ($FROSTLY)</h2>
+    <p class="sec-intro"><b>frostlynxu</b> — экспериментальный народный мем-токен и инди-игра в блокчейне TON. Символ проекта — чёрный кот. Монета создана без закрытых продаж и командных блокировок: вся история транзакций, держатели и состояние пула доступны для проверки в официальных обозревателях сети в реальном времени.</p>
+    <div class="grid g2">
+      <div class="feature"><div class="ico">✳</div><h3>Открытые данные</h3><p>Контракт, эмиссия, держатели и пул ликвидности видны в Tonviewer и GeckoTerminal. Любой может проверить каждую транзакцию.</p></div>
+      <div class="feature"><div class="ico">⛓</div><h3>Владелец отозван</h3><p>Администратор контракта — пустой адрес. Допечатать монеты или изменить параметры нельзя.</p></div>
+      <div class="feature"><div class="ico">◎</div><h3>Налог 0% / 0%</h3><p>Переводы и обмены не облагаются комиссией проекта: ни скрытых налогов, ни комиссий на продажу.</p></div>
+      <div class="feature"><div class="ico">◈</div><h3>Игра сообщества</h3><p>Frostly Runner — браузерная аркада про чёрного кота: двойной прыжок, красные свечи и монеты. Работает прямо на сайте.</p></div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>Токеномика и история</h2><div class="row"><span>Эмиссия</span><span>700 000 000 $FROSTLY</span></div><div class="row"><span>Допечатка</span><span class="green">Невозможна — права владельца отозваны</span></div><div class="row"><span>Налог на сделки</span><span>0% покупка / 0% продажа</span></div><div class="row"><span>Первый квест</span><span>48 часов · 6 000 000 $FROSTLY · завершён 24.12.2026</span></div><div class="row"><span>Ликвидность пула</span><span>Около 5.8 TON (оценка на 25.12.2026)</span></div><div class="row"><span>Проверить пул</span><span><a class="link" href="https://tonviewer.com/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM" target="_blank" rel="noopener noreferrer">Адрес пула в Tonviewer ↗</a></span></div><div class="row"><span>Заявка Tonkeeper</span><span><a class="link" href="https://github.com/tonkeeper/ton-assets/pull/7101" target="_blank" rel="noopener noreferrer">PR #7101 ↗</a></span></div><p style="font-size:13px;color:var(--muted);margin-top:12px;">Из-за небольшого объёма пула маршруты через GRAM или USDT могут отсутствовать; прямой обмен возможен в паре с TON. Ликвидность и доступность свопов меняются.</p><p style="font-size:13px;color:var(--muted);margin-top:8px;">По состоянию на 26.12.2026 DeDust сообщает о временной недоступности пулов CPMM v2. Проверь актуальный статус перед обменом.</p><p style="font-size:13px;color:var(--muted);margin-top:8px;">$FROSTLY — мем-токен с высокой волатильностью; цена и ликвидность могут меняться.</p></div></div><div class="card"><h2>Как купить $FROSTLY за 3 шага</h2>
-    <div class="grid-3">
-      <div class="box">
-        <span class="step-num">Шаг 1</span>
-        <h3>Установите кошелёк</h3>
-        <p>Скачайте Tonkeeper, MyTonWallet или откройте встроенный кошелёк TON Space в Telegram и пополните баланс монетами TON.</p>
-      </div>
-      <div class="box">
-        <span class="step-num">Шаг 2</span>
-        <h3>Подключитесь к бирже</h3>
+  <section class="card" id="tokenomics">
+    <div class="kicker">Данные жетона</div>
+    <h2>Токеномика и смарт-контракт</h2>
+    <div class="rows">
+      <div class="row"><span class="k">Полное наименование</span><span class="v">frostlynxu</span></div>
+      <div class="row"><span class="k">Тикер</span><span class="v blue">$FROSTLY</span></div>
+      <div class="row"><span class="k">Сеть</span><span class="v">TON (The Open Network)</span></div>
+      <div class="row"><span class="k">Стандарт токена</span><span class="v">TON Jetton (TEP-74)</span></div>
+      <div class="row"><span class="k">Точность (Decimals)</span><span class="v">9 знаков после запятой</span></div>
+      <div class="row"><span class="k">Общая эмиссия</span><span class="v">700 000 000 $FROSTLY</span></div>
+      <div class="row"><span class="k">Администратор контракта</span><span class="v green">Empty Address — допечатка невозможна</span></div>
+      <div class="row"><span class="k">Налог на перевод и обмен</span><span class="v green">0% / 0%</span></div>
+      <div class="row"><span class="k">Дата запуска</span><span class="v">19.12.2026</span></div>
+      <div class="row"><span class="k">Проверка кода</span><span class="v">Верифицирован в TON Verifier</span></div>
+      <div class="row"><span class="k">Адрес контракта</span><span class="v mono">EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-</span></div>
+      <div class="row"><span class="k">DEX и версия пула</span><span class="v">DeDust, CPMM v2 — пара FROSTLY / TON</span></div>
+      <div class="row"><span class="k">Адрес пула ликвидности</span><span class="v mono">EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM</span></div>
+      <div class="row"><span class="k">Ликвидность пула</span><span class="v">≈ 5.8 TON на момент публикации</span></div>
+      <div class="row"><span class="k">Максимальная допечатка</span><span class="v">Отсутствует</span></div>
+    </div>
+    <p class="note" style="margin-left:0;margin-right:0;">Значения приведены по данным проекта на 26.12.2026. Актуальные эмиссию, баланс пула и число держателей смотрите в блокчейн-обозревателях по ссылкам ниже.</p>
+  </section>
+
+  <section class="card" id="where">
+    <div class="kicker">Ссылки</div>
+    <h2>Где проверить и купить</h2>
+    <div class="cards">
+      <a class="link-card" href="https://dedust.io/swap/TON/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-" target="_blank" rel="noopener"><span class="ico">⇄</span><div><b>DeDust — обмен TON ↔ FROSTLY</b><span>Основная площадка. Покупка и продажа напрямую за TON; во время техработ CPMM v2 обмен может не проходить.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="https://dedust.io/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM" target="_blank" rel="noopener"><span class="ico">◫</span><div><b>Пул ликвидности на DeDust</b><span>FROSTLY / TON, CPMM v2 — резервы и информация о пуле.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="https://tonviewer.com/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-" target="_blank" rel="noopener"><span class="ico">◎</span><div><b>Tonviewer — контракт и холдеры</b><span>Транзакции жетона, список держателей, состояние контракта.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="https://www.geckoterminal.com/ton/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM" target="_blank" rel="noopener"><span class="ico">◔</span><div><b>GeckoTerminal — график и сделки</b><span>Карточка пула FROSTLY / TON: свечи, сделки, ликвидность.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="https://swap.coffee/dex?inputCurrency=TON&amp;outputCurrency=EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-" target="_blank" rel="noopener"><span class="ico">✦</span><div><b>Swap.coffee — агрегатор DEX</b><span>Альтернативный маршрут обмена TON → FROSTLY, если DeDust временно недоступен.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="https://t.me/frost_kripta" target="_blank" rel="noopener"><span class="ico">➤</span><div><b>Telegram-канал @frost_kripta</b><span>Новости проекта, анонсы и обратная связь.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="https://github.com/frostlynxu-collab/frostlynxu-collab.github.io" target="_blank" rel="noopener"><span class="ico">⌘</span><div><b>GitHub — исходники сайта</b><span>Открытый код страницы и игры Frostly Runner.</span></div><span class="arrow">↗</span></a>
+      <a class="link-card" href="game.html"><span class="ico">🎮</span><div><b>Frostly Runner — мини-игра</b><span>Бесплатная браузерная аркада: рекорд сохраняется в браузере.</span></div><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section class="card" id="buy">
+    <div class="kicker">Инструкция</div>
+    <h2>Как купить $FROSTLY за 3 шага</h2>
+    <div class="grid g3">
+      <div class="box"><span class="step-num">Шаг 1</span><h3>Установите кошелёк</h3><p>Скачайте Tonkeeper, MyTonWallet или откройте встроенный кошелёк TON Space в Telegram и пополните баланс монетами TON.</p></div>
+      <div class="box"><span class="step-num">Шаг 2</span><h3>Откройте биржу</h3><p>Перейдите на DeDust по кнопке выше и подключите кошелёк через Connect Wallet. Ищите монету по адресу контракта, а не по названию.</p></div>
+      <div class="box"><span class="step-num">Шаг 3</span><h3>Обменяйте TON</h3><p>Проверьте, что в паре стоит контракт $FROSTLY, введите сумму в TON и подтвердите перевод в кошельке. Обмен за USDT и GRAM одним кликом пока не работает.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="plan">
+    <div class="kicker">Развитие</div>
+    <h2>План и статус</h2>
+    <div class="grid g3">
+      <div class="box"><span class="step-num">Сделано</span><h3>Сайт, игра, пул</h3><p>Страница с верным контрактом и прямыми ссылками, браузерная аркада Frostly Runner, пул ликвидности FROSTLY / TON на DeDust, обновлённая карточка пула на GeckoTerminal.</p></div>
+      <div class="box"><span class="step-num">В процессе</span><h3>Реестры и каталоги</h3><p>Pull Request #7101 в репозиторий tonkeeper/ton-assets (логотип и метаданные жетона) ждёт проверки модераторов. Отправлена бесплатная заявка на LiveCoinWatch.</p></div>
+      <div class="box"><span class="step-num">Дальше</span><h3>Игра и сообщество</h3><p>Новые механики Frostly Runner, бесплатные каталоги и агрегаторы, рост Telegram-канала. Бюджет проекта строго нулевой: только бесплатные инструменты, без платной рекламы и листингов.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="safety">
+    <div class="kicker">Осторожно</div>
+    <h2>Безопасность и защита от подделок</h2>
+    <div class="warn-box">
+      <ul class="clean warn">
+        <li>Единственный официальный контракт — <span class="mono">EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-</span>. Любой другой адрес — не $FROSTLY.</li>
+        <li>Администратор контракта отозван: никто, включая создателей, не может допечатать монеты.</li>
+        <li>Проект никогда не просит сид-фразу, приватные ключи или перевод «для разблокировки», «верификации» или «вывода». Любые такие сообщения — мошенничество.</li>
+        <li>Покупайте только по адресу контракта: жетоны с похожим названием или тикером могут создать злоумышленники.</li>
+        <li>Проект не продаёт токен за фиат, не принимает вклады и не обещает доходность.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <div class="kicker">FAQ</div>
+    <h2>Частые вопросы</h2>
+    <details open>
+      <summary>Что такое frostlynxu ($FROSTLY)?</summary>
+      <p>Мем-токен стандарта Jetton TEP-74 в сети TON и мини-игра сообщества Frostly Runner. Символ — чёрный кот. Эмиссия 700 000 000 монет, налог 0%, права владельца отозваны.</p>
+    </details>
+    <details>
+      <summary>Почему DeDust не находит frostly по названию?</summary>
+      <p>Монеты ещё нет в общем поиске биржи. Открывайте прямую ссылку «Купить на DeDust» или вставляйте адрес контракта вручную. Пулы CPMM v2 сейчас могут быть временно скрыты из-за техработ на стороне DeDust.</p>
+    </details>
+    <details>
+      <summary>Можно ли допечатать монеты?</summary>
+      <p>Нет. Администратор контракта — пустой адрес, выпуск новых монет отключён навсегда. Эмиссия зафиксирована: 700 000 000.</p>
+    </details>
+    <details>
+      <summary>Какие налоги и комиссии у токена?</summary>
+      <p>Налог проекта на перевод и обмен — 0% / 0%. При сделках вы платите только сетевые комиссии блокчейна TON и комиссию пула, если она предусмотрена биржей.</p>
+    </details>
+    <details>
+      <summary>Где посмотреть график и ликвидность?</summary>
+      <p>Карточка пула FROSTLY / TON на GeckoTerminal, резервы — на странице пула в DeDust и в Tonviewer. Ликвидность на момент публикации — около 5.8 TON.</p>
+    </details>
+    <details>
+      <summary>Где игра и как она связана с токеном?</summary>
+      <p>Кнопка «Играть в Frostly Runner» вверху открывает бесплатную браузерную аркаду. Внутриигровые монеты — просто очки, они не являются криптовалютой и не обмениваются на $FROSTLY. Рекорд хранится локально в вашем браузере.</p>
+    </details>
+    <details>
+      <summary>Это инвестиция?</summary>
+      <p>Нет. $FROSTLY — мем-проект без обязательств и гарантий доходности. Это не инвестиционная рекомендация; возможна полная потеря средств.</p>
+    </details>
+    <details>
+      <summary>Куда писать и где новости?</summary>
+      <p>Telegram-канал @frost_kripta и раздел Issues в GitHub-репозитории проекта.</p>
+    </details>
+  </section>
+
+  <section class="card disclaimer" id="legal">
+    <div class="kicker">Правовая информация</div>
+    <h2>Дисклеймер</h2>
+    <p><strong>Не финансовая рекомендация.</strong> Информация на этой странице носит справочный характер и не является инвестиционной, финансовой, налоговой или юридической рекомендацией, публичной офертой либо призывом к покупке. $FROSTLY — мем-проект с высоким уровнем риска: стоимость токена может непредсказуемо меняться, ликвидность может быть низкой, возможна полная потеря средств. Решения принимайте самостоятельно и только после собственной проверки (DYOR).</p>
+    <p><strong>Товарные знаки.</strong> Проект frostlynxu не связан с TON Foundation, Telegram, Tonkeeper, DeDust, GeckoTerminal, Swap.coffee, LiveCoinWatch, GitHub и другими упомянутыми сервисами. Их названия и логотипы принадлежат соответствующим правообладателям и используются исключительно для обозначения сервисов по ссылкам.</p>
+    <p><strong>Оригинальные материалы.</strong> Текст, дизайн, графика и код этой страницы и игры Frostly Runner созданы участниками сообщества frostlynxu. На странице не используются сторонние изображения, шрифты, музыка или скопированные тексты: рисунок чёрного кота, значки и оформление нарисованы средствами HTML, CSS и SVG прямо в коде страницы.</p>
+    <p><strong>Данные.</strong> Цифры об эмиссии, налоге, статусе владельца и резервах пула приведены по данным проекта на 26.12.2026 и могут быть проверены в блокчейн-обозревателях. Актуальные значения смотрите по ссылкам.</p>
+    <p><strong>Внешние ссылки.</strong> Ссылки ведут на сторонние ресурсы. Проект не отвечает за их содержание, доступность и политику конфиденциальности.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="game.html">Игра</a>
+      <a href="https://t.me/frost_kripta" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.geckoterminal.com/ton/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM" target="_blank" rel="noopener">График</a>
+      <a href="https://tonviewer.com/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-" target="_blank" rel="noopener">Контракт</a>
+      <a href="https://github.com/frostlynxu-collab/frostlynxu-collab.github.io" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© 2026 frostlynxu ($FROSTLY) · TON · Мем-проект сообщества. Не инвестиционная рекомендация.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var ca = document.getElementById('ca');
+  function done() {
+    btn.textContent = 'Скопировано';
+    btn.classList.add('copied');
+    setTimeout(function () { btn.textContent = 'Копировать'; btn.classList.remove('copied'); }, 1600);
+  }
+  function fallback(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    area.remove();
+    done();
+  }
+  btn.addEventListener('click', function () {
+    var text = ca.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+    } else {
+      fallback(text);
+    }
+  });
+})();
+</script>
+</body>
+</html>
