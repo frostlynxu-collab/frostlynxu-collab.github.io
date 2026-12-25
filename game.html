@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Frostly Cat Runner — Игра студии frostlynxu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+        body {
+            background: #0b0e14;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+        }
+        .back-btn {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .stats {
+            display: flex;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .stats span { color: #38bdf8; }
+        #gameContainer {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 320px;
+            background: linear-gradient(180deg, #111827 0%, #1e293b 100%);
+            border-top: 2px solid #334155;
+            border-bottom: 2px solid #38bdf8;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        canvas { display: block; width: 100%; height: 100%; }
+        #overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 14, 20, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        #overlay h1 { font-size: 26px; margin-bottom: 8px; color: #f8fafc; }
+        #overlay p { font-size: 14px; color: #94a3b8; margin-bottom: 20px; max-width: 320px; }
+        .play-btn {
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(2, 132, 199, 0.5);
+            transition: transform 0.1s;
+        }
+        .play-btn:active { transform: scale(0.95); }
+        .hint { margin-top: 12px; font-size: 12px; color: #64748b; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="index.html" class="back-btn">← На сайт</a>
+    <div class="stats">
+        <div>Счёт: <span id="scoreEl">0</span></div>
+        <div>Рекорд: <span id="bestEl">0</span></div>
+    </div>
+</div>
+
+<div id="gameContainer">
+    <canvas id="gameCanvas" width="600" height="320"></canvas>
+    <div id="overlay">
+        <h1 id="titleText">🐈‍⬛ Frostly Runner</h1>
+        <p id="descText">Перепрыгивай красные свечи и собирай монеты $FROSTLY!</p>
+        <button class="play-btn" id="startBtn">ИГРАТЬ</button>
+        <div class="hint">Нажми пробел или тапни по экрану для прыжка (двойной прыжок доступен!)</div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+    const startBtn = document.getElementById('startBtn');
+    const scoreEl = document.getElementById('scoreEl');
+    const bestEl = document.getElementById('bestEl');
+    const titleText = document.getElementById('titleText');
+    const descText = document.getElementById('descText');
+
+    let bestScore = localStorage.getItem('frostly_best') || 0;
+    bestEl.textContent = bestScore;
+
+    let isRunning = false;
+    let score = 0;
+    let speed = 5;
+    let frame = 0;
+    let obstacles = [];
+    let coins = [];
+    let particles = [];
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(freq, type, duration) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const cat = {
+        x: 65,
+        y: 230,
+        w: 36,
+        h: 36,
+        vy: 0,
+        gravity: 0.65,
+        jumpForce: -11.5,
+        jumps: 0,
+        maxJumps: 2,
+        groundY: 244,
+        jump() {
+            if (this.jumps < this.maxJumps) {
+                this.vy = this.jumpForce;
+                this.jumps++;
+                playBeep(this.jumps === 1 ? 320 : 480, 'sine', 0.12);
+                for (let i = 0; i < 6; i++) {
+                    particles.push({
+                        x: this.x + 10,
+                        y: this.y + this.h,
+                        vx: (Math.random() - 0.5) * 4,
+                        vy: Math.random() * 2,
+                        life: 18,
+                        color: '#38bdf8'
+                    });
+                }
+            }
+        },
+        update() {
+            this.vy += this.gravity;
+            this.y += this.vy;
+            if (this.y >= this.groundY) {
+                this.y = this.groundY;
+                this.vy = 0;
+                this.jumps = 0;
+            }
+        },
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            // Тело кота
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.roundRect(4, 10, 28, 26, 8);
+            ctx.fill();
+            // Голова
+            ctx.beginPath();
+            ctx.arc(18, 12, 12, 0, Math.PI * 2);
+            ctx.fill();
+            // Уши
+            ctx.beginPath();
+            ctx.moveTo(8, 5); ctx.lineTo(11, -5); ctx.lineTo(16, 3);
+            ctx.moveTo(28, 5); ctx.lineTo(25, -5); ctx.lineTo(20, 3);
+            ctx.fill();
+            // Глаза
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(14, 11, 3.5, 0, Math.PI * 2);
+            ctx.arc(23, 11, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(15, 11, 1.5, 0, Math.PI * 2);
+            ctx.arc(24, 11, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            // Шарф TON
+            ctx.fillStyle = '#0284c7';
+            ctx.fillRect(8, 20, 20, 5);
+            ctx.restore();
+        }
+    };
+
+    function resetGame() {
+        score = 0;
+        speed = 5.2;
+        frame = 0;
+        obstacles = [];
+        coins = [];
+        particles = [];
+        cat.y = cat.groundY;
+        cat.vy = 0;
+        cat.jumps = 0;
+        scoreEl.textContent = '0';
+        isRunning = true;
+        overlay.style.display = 'none';
+        loop();
+    }
+
+    function gameOver() {
+        isRunning = false;
+        playBeep(140, 'sawtooth', 0.3);
+        if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem('frostly_best', bestScore);
+            bestEl.textContent = bestScore;
+        }
+        titleText.textContent = '💥 Красная свеча!';
+        descText.textContent = `Ты набрал ${score} очков. Попробуй побить рекорд (${bestScore})!`;
+        startBtn.textContent = 'ИГРАТЬ СНОВА';
+        overlay.style.display = 'flex';
+    }
+
+    function loop() {
+        if (!isRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frame++;
+
+        // Сетка на фоне
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+        ctx.lineWidth = 1;
+        for (let x = -(frame * speed * 0.5) % 40; x < canvas.width; x += 40) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 280); ctx.stroke();
+        }
+
+        // Земля
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 280, canvas.width, 40);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(0, 280, canvas.width, 2);
+
+        // Спавн препятствий (красные свечи)
+        if (frame % Math.max(55, Math.floor(105 - speed * 4)) === 0) {
+            const h = 28 + Math.random() * 26;
+            obstacles.push({ x: canvas.width + 20, y: 280 - h, w: 18, h: h });
+        }
+
+        // Спавн монет $FROSTLY
+        if (frame % 75 === 0) {
+            coins.push({
+                x: canvas.width + 20,
+                y: 160 + Math.random() * 75,
+                r: 11,
+                collected: false
+            });
+        }
+
+        // Обновление и отрисовка препятствий
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+            let ob = obstacles[i];
+            ob.x -= speed;
+            // Фитиль свечи
+            ctx.fillStyle = '#f87171';
+            ctx.fillRect(ob.x + ob.w / 2 - 1.5, ob.y - 8, 3, ob.h + 8);
+            // Тело красной свечи
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
+
+            // Проверка столкновения
+            if (
+                cat.x + 8 < ob.x + ob.w &&
+                cat.x + cat.w - 8 > ob.x &&
+                cat.y + 6 < ob.y + ob.h &&
+                cat.y + cat.h > ob.y
+            ) {
+                return gameOver();
+            }
+
+            if (ob.x + ob.w < 0) {
+                obstacles.splice(i, 1);
+                score += 1;
+                scoreEl.textContent = score;
+                if (score % 10 === 0) speed += 0.25;
+            }
+        }
+
+        // Монеты
