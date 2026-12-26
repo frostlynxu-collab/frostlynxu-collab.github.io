@@ -144,6 +144,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 @media(max-width:600px) { .wrap { width:calc(100% - 32px); } .nav-in { min-height:62px; } .nav-links { gap:16px; } .nav-links a { font-size:12px; } .nav-links .extra { display:none; } main { padding-top:20px; } .hero { padding:24px 20px 18px; border-radius:14px; } .hero-top { grid-template-columns:1fr; gap:0; } .avatar { width:90px; height:90px; margin-bottom:22px; grid-row:1; } .avatar svg { width:76px; height:76px; } h1 { font-size:39px; letter-spacing:-1.4px; } h1 span { font-size:13px; } .eyebrow { font-size:10px; margin-bottom:12px; } .lead { font-size:14px; } .cta { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:24px; } .btn { padding:12px; min-height:50px; font-size:12px; } .contract { flex-wrap:wrap; gap:12px; } .mono { font-size:11px; } .copy-status { font-size:11px; } .market-grid { gap:8px; } .stat { padding:15px 11px; border-radius:9px; } .stat b { font-size:15px; overflow-wrap:anywhere; } .stat small { font-size:10px; } .sub { font-size:10px; } .section { padding:30px 0; } .section-head { grid-template-columns:1fr; gap:22px; } h2 { font-size:24px; } .copy { font-size:14px; } .row { gap:15px; font-size:12px; } .token { padding:12px; } .token b { font-size:12px; } .notice { padding:18px; } }
 @media(max-width:600px) { .market-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .stat:first-child { grid-column:1/-1; } .stat { padding:16px; } .stat b { font-size:20px; overflow-wrap:normal; } .stat:first-child b { font-size:22px; } }
 @media(max-width:360px) { .btn { padding:12px 9px; font-size:11px; gap:3px; } .btn .arrow { font-size:13px; } .nav-in { gap:14px; } .nav-links { gap:10px; } }
+.market-status { display:flex; gap:16px; align-items:center; justify-content:space-between; margin-top:12px; } .market-status .live-note { margin:0; } .copy-btn:disabled { opacity:.6; cursor:wait; }
+@media(max-width:600px) { .market-status { flex-direction:column; align-items:flex-start; gap:10px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
 </style>
 </head>
@@ -184,8 +186,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
 </section>
 <section class="market" aria-label="Показатели пула">
-<div class="market-grid" aria-live="polite"><div class="stat"><small>Цена FROSTLY</small><b id="lv-price">$0.0000000281</b><span class="sub">По GeckoTerminal</span></div><div class="stat"><small>Ликвидность пула</small><b id="lv-liq">$8.50</b><span class="sub">Пара FROSTLY / TON</span></div><div class="stat"><small>Оценка всей эмиссии</small><b id="lv-fdv">$19.70</b><span class="sub">FDV, не капитализация</span></div></div>
-<p class="live-note" id="live-note">Снимок GeckoTerminal от 26.12.2026, 02:23 UTC. Загружаем свежие данные…</p>
+<div class="market-grid" aria-live="polite"><div class="stat"><small>Цена FROSTLY</small><b id="lv-price">—</b><span class="sub" id="lv-price-source">Из резервов DeDust и курса TON</span></div><div class="stat"><small>Ликвидность пула</small><b id="lv-liq">—</b><span class="sub" id="lv-reserves">Пара FROSTLY / TON</span></div><div class="stat"><small>Оценка всей эмиссии</small><b id="lv-fdv">—</b><span class="sub">FDV, не капитализация</span></div></div>
+<div class="market-status"><p class="live-note" id="live-note" role="status">Загружаем резервы DeDust и курс TON…</p><button class="copy-btn" id="refresh-market" type="button">Обновить</button></div>
 </section>
 <section class="section" id="about"><div class="section-head"><div><span class="kicker">О проекте</span><h2>Кот, токен<br>и немного игры.</h2></div><div class="copy"><p>frostlynxu начался с простой идеи: сделать свой небольшой проект в TON. Здесь можно поиграть, посмотреть данные токена или заглянуть в наш Telegram.</p><p>В Frostly Runner кот перепрыгивает красные свечи и собирает монеты. Эти монеты — игровые очки, не криптовалюта. Рекорд остаётся в вашем браузере.</p><div class="token-grid"><div class="token"><small>Выпущено</small><b>700 000 000 FROSTLY</b></div><div class="token"><small>Налог проекта</small><b>0% на покупку и продажу</b></div><div class="token"><small>Новые монеты</small><b>Выпуск отключён</b></div><div class="token"><small>Код сайта и игры</small><b><a href="https://github.com/frostlynxu-collab/frostlynxu-collab.github.io" target="_blank" rel="noopener noreferrer" class="">Открыт на GitHub</a></b></div></div></div></div></section>
 <section class="section" id="tokenomics"><div class="section-head"><div><span class="kicker">Токен</span><h2>Что важно знать</h2></div><div><dl class="rows">
@@ -204,7 +206,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 <details><summary>Для игры нужен токен или кошелёк?</summary><p>Нет. Frostly Runner бесплатна и запускается прямо в браузере. Игровые монеты — очки, их нельзя вывести или обменять на FROSTLY.</p></details>
 <details><summary>Почему токен не находится по названию?</summary><p>Поиск биржи может не показывать новые токены. Используйте прямую ссылку DeDust и всегда проверяйте адрес контракта, а не только название.</p></details>
 <details><summary>Можно выпустить ещё монеты?</summary><p>Допечатка отключена: контракт сообщает mintable: false. Общая эмиссия — 700 миллионов.</p></details>
-<details><summary>Откуда берутся цена и ликвидность?</summary><p>Из API GeckoTerminal для нашего пула. Под цифрами указано время загрузки. Если сервис недоступен, остаётся подписанный снимок; это не текущий курс и не предложение обмена.</p></details>
+<details><summary>Откуда берутся цена и ликвидность?</summary><p>Резервы — из контракта пула DeDust через TonAPI, курс TON/USD — из TonAPI. Цена считается по соотношению резервов, ликвидность — по стоимости обеих сторон пула. Данные обновляются автоматически каждые 30 секунд, пока вкладка открыта. Если TonAPI недоступен, используем подписанный запасной источник GeckoTerminal. При полной ошибке остаются последние значения с их временем.</p></details>
 <details><summary>Куда писать?</summary><p>Новости и общение — в <a href="https://t.me/frost_kripta" target="_blank" rel="noopener noreferrer" class="">@frost_kripta</a>. Ошибку сайта или игры можно описать в <a href="https://github.com/frostlynxu-collab/frostlynxu-collab.github.io/issues" target="_blank" rel="noopener noreferrer" class="">Issues на GitHub</a>.</p></details>
 </div></div></section>
 <aside class="notice" aria-label="Важно"><p><strong>Проверяйте адрес.</strong> Похожие названия не означают тот же токен. Мы не просим сид-фразу или приватный ключ, не обещаем доходность и не берём деньги «за разблокировку».</p><p>FROSTLY — мем-проект, а не обещание прибыли. Цена может упасть, ликвидности может не хватить для продажи. Материалы сайта — справочная информация. Проект не связан с TON Foundation, Telegram и сервисами по внешним ссылкам.</p></aside>
@@ -242,40 +244,139 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 <script>
 (function () {
   var POOL = 'EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM';
+  var RAW = '0:acc6a91e990f09dff61ea54e6d9327b334f0df5b7c871d206d0004eeb07bb8e9';
+  var SUPPLY = 700000000;
+  var PERIOD = 30000;
+  var MAX_DELAY = 300000;
   var priceEl = document.getElementById('lv-price');
   var liqEl = document.getElementById('lv-liq');
   var fdvEl = document.getElementById('lv-fdv');
+  var reserveEl = document.getElementById('lv-reserves');
+  var priceSourceEl = document.getElementById('lv-price-source');
   var noteEl = document.getElementById('live-note');
-  var snapshot = 'Снимок GeckoTerminal от 26.12.2026, 02:23 UTC.';
-  if (!window.fetch) { noteEl.textContent = snapshot + ' Свежие данные недоступны; проверьте график по ссылке.'; return; }
+  var refreshBtn = document.getElementById('refresh-market');
+  var inFlight = false;
+  var pollTimer = null;
+  var failures = 0;
+  var last = null;
+
   function usd(v) {
     if (v >= 0.01) return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return '$' + v.toFixed(10).replace(/0+$/, '').replace(/\.$/, '');
   }
   function number(v) {
-    if ((typeof v !== 'number' && typeof v !== 'string') || (typeof v === 'string' && !v.trim())) throw new Error('Missing value');
+    if ((typeof v !== 'number' && typeof v !== 'string') || (typeof v === 'string' && !v.trim())) throw new Error('Missing number');
     if (typeof v === 'string' && !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim())) throw new Error('Invalid number');
     var n = Number(v);
     if (!Number.isFinite(n) || n < 0) throw new Error('Invalid value');
     return n;
   }
-  var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  var timeoutId;
-  var timeout = new Promise(function (_, reject) {
-    timeoutId = setTimeout(function () { if (controller) controller.abort(); reject(new Error('timeout')); }, 9000);
-  });
-  var request = fetch('https://api.geckoterminal.com/api/v2/networks/ton/pools/' + POOL, { cache: 'no-store', signal: controller ? controller.signal : undefined })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-  Promise.race([request, timeout]).then(function (json) {
-    var a = json.data.attributes;
-    if (a.address !== POOL) throw new Error('Wrong pool');
-    var price = number(a.base_token_price_usd), liq = number(a.reserve_in_usd), fdv = number(a.fdv_usd);
-    priceEl.textContent = usd(price); liqEl.textContent = usd(liq); fdvEl.textContent = usd(fdv);
-    var time = new Date().toLocaleString('ru-RU', { timeZone: 'UTC', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-    noteEl.textContent = 'GeckoTerminal · Данные загружены ' + time + ' UTC. Показатели индексатора могут отставать от блокчейна.';
-  }).catch(function () {
-    noteEl.textContent = snapshot + ' Свежие данные не загрузились. Актуальные показатели смотрите по кнопке «График».';
-  }).finally(function () { clearTimeout(timeoutId); });
+  function get(url) {
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeoutId;
+    var timeout = new Promise(function (_, reject) {
+      timeoutId = setTimeout(function () { if (controller) controller.abort(); reject(new Error('timeout')); }, 12000);
+    });
+    var request = fetch(url, { cache: 'no-store', signal: controller ? controller.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    return Promise.race([request, timeout]).finally(function () { clearTimeout(timeoutId); });
+  }
+  function timeText(date) {
+    return date.toLocaleString('ru-RU', { timeZone:'UTC', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit' }) + ' UTC';
+  }
+  function eligible() { return !document.hidden && navigator.onLine !== false; }
+  function delay() { return Math.min(PERIOD * Math.pow(2, failures), MAX_DELAY); }
+  function stop() { clearTimeout(pollTimer); pollTimer = null; }
+  function schedule() {
+    stop();
+    if (eligible()) pollTimer = setTimeout(update, delay());
+  }
+  function onChain() {
+    return Promise.all([
+      get('https://tonapi.io/v2/blockchain/accounts/' + POOL + '/methods/get_pool_data'),
+      get('https://tonapi.io/v2/rates?tokens=ton&currencies=usd')
+    ]).then(function (res) {
+      var pool = res[0];
+      if (pool.success !== true || pool.exit_code !== 0 || !pool.decoded) throw new Error('Pool getter failed');
+      var p = pool.decoded, ton, token;
+      if (p.asset_x === '' && p.asset_y === RAW) {
+        ton = number(p.reserve_x) / 1e9; token = number(p.reserve_y) / 1e9;
+      } else if (p.asset_y === '' && p.asset_x === RAW) {
+        ton = number(p.reserve_y) / 1e9; token = number(p.reserve_x) / 1e9;
+      } else { throw new Error('Unexpected pool assets'); }
+      var rate = number(res[1].rates.TON.prices.USD);
+      if (!(ton > 0 && token > 0 && rate > 0)) throw new Error('Empty reserves or rate');
+      var price = ton / token * rate;
+      return {price:number(price), liq:number(2 * ton * rate), fdv:number(SUPPLY * price), ton:ton, token:token, source:'chain'};
+    });
+  }
+  function indexed() {
+    return get('https://api.geckoterminal.com/api/v2/networks/ton/pools/' + POOL).then(function (json) {
+      var a = json.data.attributes;
+      if (a.address !== POOL) throw new Error('Wrong pool');
+      var data = {price:number(a.base_token_price_usd), liq:number(a.reserve_in_usd), fdv:number(a.fdv_usd), source:'indexer'};
+      if (!(data.price > 0 && data.liq > 0 && data.fdv > 0)) throw new Error('Empty indexed values');
+      return data;
+    });
+  }
+  function show(data) {
+    data.time = new Date();
+    last = data;
+    failures = 0;
+    priceEl.textContent = usd(data.price);
+    liqEl.textContent = usd(data.liq);
+    fdvEl.textContent = usd(data.fdv);
+    var source;
+    if (data.source === 'chain') {
+      priceSourceEl.textContent = 'Из резервов DeDust и курса TON';
+      reserveEl.textContent = data.ton.toFixed(2) + ' TON + ' + (data.token / 1e6).toFixed(2) + ' млн FROSTLY';
+      source = 'TonAPI · Резервы контракта DeDust + курс TON/USD';
+    } else {
+      priceSourceEl.textContent = 'GeckoTerminal · запасной источник';
+      reserveEl.textContent = 'Оценка индексатора GeckoTerminal';
+      source = 'TonAPI недоступен · GeckoTerminal (запасной индексатор, может отставать)';
+    }
+    noteEl.textContent = source + ' · Обновлено ' + timeText(data.time) + ' · Автообновление каждые 30 секунд.';
+  }
+  function failed() {
+    failures += 1;
+    var previous = last ? 'Последние данные на ' + timeText(last.time) + (last.source === 'chain' ? ' (TonAPI).' : ' (GeckoTerminal).') : 'Данные пока не загружены.';
+    noteEl.textContent = 'Не удалось обновить. ' + previous + ' Следующая попытка через ' + Math.round(delay() / 1000) + ' сек.';
+  }
+  function update() {
+    if (inFlight || !eligible()) return;
+    stop();
+    inFlight = true;
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = 'Загрузка…';
+    refreshBtn.setAttribute('aria-busy','true');
+    if (!last) noteEl.textContent = 'Загружаем резервы DeDust и курс TON…';
+    return onChain().catch(function () { return indexed(); }).then(show).catch(failed).finally(function () {
+      inFlight = false;
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = 'Обновить';
+      refreshBtn.setAttribute('aria-busy','false');
+      if (eligible()) schedule(); else paused();
+    });
+  }
+  function paused() {
+    stop();
+    var previous = last ? ' Последние данные на ' + timeText(last.time) + '.' : '';
+    if (navigator.onLine === false) noteEl.textContent = 'Нет сети. Обновим после восстановления связи.' + previous;
+    else if (document.hidden) noteEl.textContent = 'Автообновление на паузе, пока вкладка скрыта.' + previous;
+  }
+  if (!window.fetch) {
+    noteEl.textContent = 'Этот браузер не поддерживает загрузку данных. Используйте ссылки на пул и график.';
+    refreshBtn.disabled = true;
+    return;
+  }
+  refreshBtn.addEventListener('click', update);
+  document.addEventListener('visibilitychange', function () { if (eligible()) update(); else paused(); });
+  window.addEventListener('online', function () { if (eligible()) update(); });
+  window.addEventListener('offline', paused);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', function (event) { if (event.persisted && eligible()) update(); });
+  if (eligible()) update(); else paused();
 })();
 </script>
 </body>
