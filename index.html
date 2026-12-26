@@ -189,9 +189,25 @@
   .flinks a { color: #a9b8ca; text-decoration: none; font-weight: 600; }
   .flinks a:hover { color: var(--text); }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* --- polish --- */
+  ::selection { background: rgba(56, 189, 248, 0.3); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--blue), var(--green)); z-index: 99; }
+  h1 span { background: linear-gradient(120deg, #7dd3fc, #38bdf8 45%, #0098ea); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--blue); }
+  .live-stat b { font-size: 20px; letter-spacing: -0.2px; }
+  .sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .live-note { color: var(--muted); font-size: 12px; margin: 8px 4px 0; text-align: right; }
+  .stat { transition: border-color 0.2s; }
+  .stat:hover { border-color: #2b4763; }
+  .link-card:hover { transform: translateY(-2px) translateX(2px); box-shadow: 0 10px 28px rgba(56, 189, 248, 0.1); }
+  .link-card .ico { transition: transform 0.2s; }
+  .link-card:hover .ico { transform: scale(1.08); }
+  @media (max-width: 760px) { .live-note { text-align: left; } }
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#about">К содержанию</a>
 
 <header class="nav">
@@ -271,6 +287,13 @@
     <div class="stat"><small>Дата запуска</small><b>19.12.2026</b></div>
     <div class="stat"><small>Налог на сделки</small><b>0% / 0%</b></div>
   </div>
+
+  <div class="grid g3" id="live" style="margin-top:12px;" aria-live="polite">
+    <div class="stat live-stat"><small>Цена $FROSTLY</small><b id="lv-price">≈ $0.0000000156</b><span class="sub">по резервам пула</span></div>
+    <div class="stat live-stat"><small>Ликвидность пула</small><b id="lv-liq">≈ $6.6</b><span class="sub" id="lv-liq-sub">4.51 TON + 212.4 млн FROSTLY</span></div>
+    <div class="stat live-stat"><small>Капитализация (FDV)</small><b id="lv-fdv">≈ $10.9</b><span class="sub">700 млн × текущая цена</span></div>
+  </div>
+  <p class="live-note" id="live-note">Значения на 26.12.2026 по данным блокчейна (TonAPI) и цене TON из GeckoTerminal; обновляются при открытии страницы.</p>
 
   <section class="card" id="about">
     <div class="kicker">О проекте</div>
@@ -450,6 +473,67 @@
       fallback(text);
     }
   });
+})();
+</script>
+<script>
+(function () {
+  var POOL = 'EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM';
+  var SUPPLY = 700000000;
+  var priceEl = document.getElementById('lv-price');
+  var liqEl = document.getElementById('lv-liq');
+  var fdvEl = document.getElementById('lv-fdv');
+  var liqSub = document.getElementById('lv-liq-sub');
+  var noteEl = document.getElementById('live-note');
+  if (!priceEl || !window.fetch) return;
+  function usd(v) {
+    if (v >= 1000) return '$' + Math.round(v).toLocaleString('ru-RU');
+    if (v >= 0.01) return '$' + v.toFixed(2);
+    return '$' + v.toFixed(10).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function get(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  var timer = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 9000); });
+  Promise.race([Promise.all([
+    get('https://tonapi.io/v2/accounts/' + POOL),
+    get('https://tonapi.io/v2/accounts/' + POOL + '/jettons'),
+    get('https://api.geckoterminal.com/api/v2/networks/ton/pools/' + POOL)
+  ]), timer]).then(function (res) {
+    var ton = Number(res[0].balance) / 1e9;
+    var list = (res[1] && res[1].balances) || [];
+    var fr = 0;
+    for (var i = 0; i < list.length; i++) {
+      var j = list[i].jetton || {};
+      if (/frostly/i.test(j.symbol || '')) { fr = Number(list[i].balance) / 1e9; break; }
+    }
+    var tonUsd = parseFloat(res[2].data.attributes.quote_token_price_usd);
+    if (!(ton > 0 && fr > 0 && tonUsd > 0)) throw new Error('bad data');
+    var price = (ton / fr) * tonUsd;
+    priceEl.textContent = usd(price);
+    liqEl.textContent = usd(2 * ton * tonUsd);
+    fdvEl.textContent = usd(SUPPLY * price);
+    liqSub.textContent = ton.toFixed(2) + ' TON + ' + (fr / 1e6).toFixed(1) + ' млн FROSTLY';
+    var t = new Date();
+    var hm = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+    noteEl.textContent = 'Данные блокчейна на ' + hm + ' (TonAPI), цена TON — GeckoTerminal. Значения обновляются при каждом открытии страницы.';
+  }).catch(function () {
+    noteEl.textContent = 'Не удалось загрузить свежие данные пула — показаны значения на 26.12.2026. Актуальные резервы смотрите в Tonviewer и GeckoTerminal.';
+  });
+})();
+(function () {
+  var bar = document.getElementById('progress');
+  if (!bar) return;
+  function upd() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
 })();
 </script>
 </body>
