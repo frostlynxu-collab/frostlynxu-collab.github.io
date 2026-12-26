@@ -1,72 +1,73 @@
 # frostlynxu ($FROSTLY)
 
-Мем-токен и мини-игра сообщества в сети **TON** (стандарт Jetton TEP-74). Символ проекта — чёрный кот.
+Мем-токен в сети TON и браузерная мини-игра Frostly Runner. Символ проекта — чёрный кот.
 
-Сайт: https://frostlynxu-collab.github.io/ · Игра: https://frostlynxu-collab.github.io/game.html
+[Сайт](https://frostlynxu-collab.github.io/) · [Играть](https://frostlynxu-collab.github.io/game.html) · [Исходники](https://github.com/frostlynxu-collab/frostlynxu-collab.github.io)
 
-## Данные токена
+## Сайт и игра
+
+Сайт — статические страницы `index.html` и `game.html` со встроенными CSS и JavaScript, размещённые на GitHub Pages. Сервер приложений и база данных не нужны.
+
+Оформление — тёмно-серое, без неона и градиентов. На первом экране шесть основных кнопок: Играть, DeDust, Telegram, График, LiveCoinWatch, Контракт. На телефоне они расположены сеткой 2×3, на широком экране — 3×2.
+
+Frostly Runner работает без подключения кошелька. Игровые очки сохраняются локально в браузере: это не криптовалюта, их нельзя вывести или обменять на $FROSTLY.
+
+## Токен и комиссии
 
 | Параметр | Значение |
 |---|---|
-| Название | frostlynxu |
-| Тикер | $FROSTLY |
-| Сеть | TON (The Open Network) |
-| Стандарт | Jetton TEP-74 |
-| Точность (decimals) | 9 |
+| Название и тикер | frostlynxu · $FROSTLY |
+| Сеть и стандарт | TON · Jetton TEP-74 |
 | Общая эмиссия | 700 000 000 $FROSTLY |
-| Администратор контракта | Empty Address — права владельца отозваны навсегда, допечатка невозможна |
-| Налог на перевод / обмен | 0% / 0% |
-| Дата запуска | 19.12.2026 |
-| Верификация кода | TON Verifier |
-| DEX | DeDust, пул CPMM v2, пара FROSTLY / TON |
-| Ликвидность пула | ≈ 4.51 TON и 212.4 млн $FROSTLY (≈ $6.6) по данным блокчейна на 26.12.2026 |
-| Категория | мем-проект сообщества, бюджет строго нулевой |
+| Decimals | 9 |
+| Дополнительная эмиссия | `mintable: false`, подтверждено TonAPI |
+| Налог проекта | 0% |
+| Комиссия пула DeDust | 0,25%; отдельно оплачивается комиссия сети TON |
+| Пара | FROSTLY / TON, DeDust CPMM v2 |
 
-### Адреса
+Контракт (jetton master):
 
-- **Контракт (jetton master):** `EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-`
-- **Пул ликвидности (DeDust CPMM v2, FROSTLY / TON):** `EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM`
+```text
+EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-
+```
 
-Единственный официальный контракт — адрес выше. Любой другой адрес с похожим названием или тикером проекту не принадлежит.
+Пул DeDust:
 
-Ликвидность пула указана по данным блокчейна (TonAPI и Toncenter) на 26.12.2026: 4.51 TON и 212 422 319 FROSTLY. В интерфейсе GeckoTerminal значение может отличаться из-за задержки индексатора — проверяйте резервы по адресу пула в Tonviewer.
+```text
+EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM
+```
+
+Проверяйте токен по адресу контракта, а не по названию или тикеру.
+
+## Снимок рынка на 26.12.2026
+
+Источник — GeckoTerminal API, атрибуты указанного выше пула. Снимок получен 26.12.2026 в 02:23 UTC.
+
+| Показатель API | Значение |
+|---|---|
+| `reserve_in_usd` — оценка резервов пула | 8.4971 USD |
+| `base_token_price_usd` — цена FROSTLY | 0.00000002813719028 USD |
+| `fdv_usd` — полностью разводнённая оценка | 19.696033196 USD |
+| Объём торгов за 24 часа | 0 USD |
+
+Это датированный снимок, а не текущие резервы. Разбивка резервов на TON и жетоны не подтверждена и здесь не приводится.
 
 ## Ссылки
 
-- Сайт — https://frostlynxu-collab.github.io/
-- Игра Frostly Runner — https://frostlynxu-collab.github.io/game.html
-- Telegram-канал — https://t.me/frost_kripta
-- DeDust, обмен TON → FROSTLY — https://dedust.io/swap/TON/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-
-- DeDust, пул — https://dedust.io/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM
-- Агрегатор Swap.coffee — https://swap.coffee/dex?inputCurrency=TON&outputCurrency=EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-
-- Tonviewer (контракт, транзакции, холдеры) — https://tonviewer.com/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-
-- GeckoTerminal (график пула) — https://www.geckoterminal.com/ton/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM
-- LiveCoinWatch (карточка токена) — https://www.livecoinwatch.com/price/frostlynxu-$FROSTLY
+- [Сайт](https://frostlynxu-collab.github.io/)
+- [Игра Frostly Runner](https://frostlynxu-collab.github.io/game.html)
+- [Telegram-канал](https://t.me/frost_kripta)
+- [DeDust: обмен TON → FROSTLY](https://dedust.io/swap/TON/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-)
+- [DeDust: пул](https://dedust.io/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM)
+- [Swap.coffee](https://swap.coffee/dex?inputCurrency=TON&outputCurrency=EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-)
+- [Tonviewer: контракт, транзакции и холдеры](https://tonviewer.com/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-)
+- [GeckoTerminal: график пула](https://www.geckoterminal.com/ton/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM)
+- [LiveCoinWatch: ссылка из репозитория](https://www.livecoinwatch.com/price/frostlynxu-$FROSTLY)
 
-## Статус
+Страница LiveCoinWatch открывается, но на момент проверки цена, контракт и история торгов не загрузились. Это не подтверждение одобрения листинга. [PR #7101 в tonkeeper/ton-assets](https://github.com/tonkeeper/ton-assets/pull/7101) с иконкой и метаданными жетона по последнему статусу в исходном документе ждёт проверки модераторов.
 
-- Сайт и браузерная мини-игра Frostly Runner опубликованы на GitHub Pages.
-- Карточка пула обновлена на GeckoTerminal.
-- Карточка токена на LiveCoinWatch активна: https://www.livecoinwatch.com/price/frostlynxu-$FROSTLY
-- Pull Request #7101 в `tonkeeper/ton-assets` (иконка и метаданные жетона) — ждёт проверки модераторов: https://github.com/tonkeeper/ton-assets/pull/7101
-- На DeDust идут технические работы по пулам CPMM v2: пул может временно не отображаться в интерфейсе, обмен может не проходить.
+## Обмен и безопасность
 
-## Как купить
+Для обмена нужен кошелёк TON и TON на покупку и комиссии. Откройте DeDust по ссылке выше, подключите кошелёк и проверьте адрес контракта перед подтверждением операции.
 
-1. Установите кошелёк TON: Tonkeeper, MyTonWallet или TON Space в Telegram, пополните баланс TON.
-2. Откройте DeDust по ссылке на обмен выше и подключите кошелёк.
-3. Проверьте, что в паре стоит контракт `EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-`, введите сумму и подтвердите перевод. Покупка и продажа — только напрямую за TON.
-
-## Безопасность
-
-- Проект никогда не просит сид-фразу, приватные ключи или перевод «для разблокировки / верификации / вывода».
-- Администратор контракта отозван: допечатка монет невозможна.
-- Проверяйте токен по адресу контракта, а не по названию.
-
-## Дисклеймер
-
-**Не финансовая рекомендация.** Материалы носят справочный характер и не являются инвестиционной, финансовой, налоговой или юридической рекомендацией, публичной офертой либо призывом к покупке. $FROSTLY — мем-проект с высоким риском: цена может непредсказуемо меняться, ликвидность может быть низкой, возможна полная потеря средств. Решения принимайте самостоятельно и только после собственной проверки (DYOR).
-
-**Товарные знаки.** Проект frostlynxu не связан с TON Foundation, Telegram, Tonkeeper, DeDust, GeckoTerminal, Swap.coffee, LiveCoinWatch, GitHub и другими упомянутыми сервисами. Их названия принадлежат соответствующим правообладателям и использованы только для обозначения сервисов.
-
-**Материалы.** Текст, оформление, графика (SVG-кот, иконки) и код сайта и игры — оригинальные, созданы для проекта. Сторонние изображения, шрифты и музыка не используются.
+Не передавайте сид-фразу и приватные ключи. Проект не просит переводов «для разблокировки» или «верификации». У токена низкая ликвидность; цена может резко меняться, возможна потеря всей вложенной суммы. Это не финансовая рекомендация.
