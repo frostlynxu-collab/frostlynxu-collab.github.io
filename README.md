@@ -19,7 +19,7 @@
 | Дата запуска | 19.12.2026 |
 | Верификация кода | TON Verifier |
 | DEX | DeDust, пул CPMM v2, пара FROSTLY / TON |
-| Ликвидность пула | ≈ 5.8 TON (на 26.12.2026) |
+| Ликвидность пула | ≈ 4.51 TON и 212.4 млн $FROSTLY (≈ $6.6) по данным блокчейна на 26.12.2026 |
 | Категория | мем-проект сообщества, бюджет строго нулевой |
 
 ### Адреса
@@ -39,12 +39,13 @@
 - Агрегатор Swap.coffee — https://swap.coffee/dex?inputCurrency=TON&outputCurrency=EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-
 - Tonviewer (контракт, транзакции, холдеры) — https://tonviewer.com/EQCsxqkemQ8J3_YepU5tkyezNPDfW3yHHSBtAATusHu46fv-
 - GeckoTerminal (график пула) — https://www.geckoterminal.com/ton/pools/EQCwdFrcTA3sa9QJ8HUPqPvprGmGYDHBlji1VXAa3aKZ2CIM
+- LiveCoinWatch (карточка токена) — https://www.livecoinwatch.com/price/frostlynxu-$FROSTLY
 
 ## Статус
 
 - Сайт и браузерная мини-игра Frostly Runner опубликованы на GitHub Pages.
 - Карточка пула обновлена на GeckoTerminal.
-- Отправлена бесплатная заявка на LiveCoinWatch.
+- Карточка токена на LiveCoinWatch активна: https://www.livecoinwatch.com/price/frostlynxu-$FROSTLY
 - Pull Request #7101 в `tonkeeper/ton-assets` (иконка и метаданные жетона) — ждёт проверки модераторов: https://github.com/tonkeeper/ton-assets/pull/7101
 - На DeDust идут технические работы по пулам CPMM v2: пул может временно не отображаться в интерфейсе, обмен может не проходить.
 
