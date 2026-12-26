@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Frostly Cat Runner — Игра студии frostlynxu</title>
+    <title>Frostly Runner — мини-игра frostlynxu ($FROSTLY)</title>
+    <meta name="description" content="Frostly Runner — бесплатная браузерная аркада про чёрного кота: прыгай через красные свечи, собирай монеты $FROSTLY и ставь рекорд.">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
         body {
@@ -303,4 +304,89 @@
             }
         }
 
-        // Монеты
+                // Монеты
+        for (let i = coins.length - 1; i >= 0; i--) {
+            const c = coins[i];
+            c.x -= speed;
+            const grad = ctx.createRadialGradient(c.x - 3, c.y - 3, 2, c.x, c.y, c.r);
+            grad.addColorStop(0, '#7dd3fc');
+            grad.addColorStop(1, '#0098ea');
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#e0f2fe';
+            ctx.stroke();
+            ctx.fillStyle = '#0b1220';
+            ctx.font = 'bold 13px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('F', c.x, c.y + 1);
+
+            const dx = (cat.x + cat.w / 2) - c.x;
+            const dy = (cat.y + cat.h / 2) - c.y;
+            if (dx * dx + dy * dy < (c.r + 16) * (c.r + 16)) {
+                coins.splice(i, 1);
+                score += 5;
+                scoreEl.textContent = score;
+                playBeep(880, 'triangle', 0.1);
+                for (let k = 0; k < 10; k++) {
+                    particles.push({ x: c.x, y: c.y, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5, life: 20, color: '#38bdf8' });
+                }
+                continue;
+            }
+            if (c.x + c.r < 0) coins.splice(i, 1);
+        }
+
+        // Частицы
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.08;
+            p.life--;
+            ctx.globalAlpha = Math.max(p.life / 20, 0);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, 3, 3);
+            ctx.globalAlpha = 1;
+            if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        // Кот
+        cat.update();
+        cat.draw();
+
+        requestAnimationFrame(loop);
+    }
+
+    function jump() {
+        if (!isRunning) return;
+        cat.jump();
+    }
+
+    startBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetGame();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+            e.preventDefault();
+            if (isRunning) jump(); else resetGame();
+        }
+    });
+
+    document.getElementById('gameContainer').addEventListener('pointerdown', () => {
+        if (isRunning) jump();
+    });
+
+    // Статичный первый кадр до старта
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 280, canvas.width, 40);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(0, 280, canvas.width, 2);
+    cat.draw();
+</script>
+</body>
+</html>
